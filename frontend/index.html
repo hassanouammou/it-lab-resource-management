@@ -2,264 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>it-lab-resource-management · Equipment inventory</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>IT Lab Resource Management</title>
 <link rel="icon" href="/logos/favicon.svg?v=white-1" type="image/svg+xml">
 <link rel="alternate icon" href="/logos/favicon.ico?v=white-1">
-<link rel="apple-touch-icon" href="/logos/logo-256.png">
-<meta property="og:title" content="IT Lab Resource Management">
-<meta property="og:description" content="Manage laboratory equipment, availability and status history.">
-<meta property="og:image" content="/logos/social-preview.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef2f3;--surf:#fff;--ink:#14232b;--mute:#5d6f78;--line:#d6dfe3;--acc:#0b6e8a;--acc-ink:#fff;
---ok:#1f8a5b;--use:#2f6fd6;--mnt:#c47a0a;--off:#c8402f;--r:10px;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--surf:#16252d;--ink:#e6eef1;--mute:#8da2ac;--line:#27393f;--acc:#3db4d6;--acc-ink:#07232c;--ok:#4cc38d;--use:#6e9cf0;--mnt:#e5a23f;--off:#ee7a69;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1a20;--surf:#16252d;--ink:#e6eef1;--mute:#8da2ac;--line:#27393f;--acc:#3db4d6;--acc-ink:#07232c;--ok:#4cc38d;--use:#6e9cf0;--mnt:#e5a23f;--off:#ee7a69;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
-h1,h2,.num{font-family:"Bricolage Grotesque",Figtree,sans-serif}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
-.brand-icon{width:52px;height:52px;flex:none;padding:4px;background:#fff;border-radius:8px}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-h1{font-size:26px;margin:0;letter-spacing:-.02em;flex:1}
-h1 small{display:block;font:400 13px Figtree;color:var(--mute);letter-spacing:0}
-.btn{border:1px solid var(--line);background:var(--surf);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:500}
-button:disabled{opacity:.55;cursor:wait}
-.btn:hover{border-color:var(--acc)}
-.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.btn.sm{padding:4px 10px;font-size:13px}
-.pipe{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
-.pipe-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:6px}
-.pipe-top .num{font-size:34px;font-weight:700;line-height:1}
-.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:var(--line)}
-.bar button{border:0;padding:0;cursor:pointer;min-width:0;transition:flex .4s}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
-.lg{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;text-align:left}
-.lg[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none}
-.lg b{font-family:"Bricolage Grotesque";font-size:20px;margin-left:auto}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tools input,.tools select,.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--surf);border-radius:8px;padding:8px 10px;min-width:0}
-.tools input{flex:1;min-width:180px}
-.tbl{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:760px}
-th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
-td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr:last-child td{border-bottom:0}
-tbody tr:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
-.name{font-weight:600;cursor:pointer;background:none;border:0;padding:0;text-align:left}
-.name:hover{color:var(--acc)}
-.sub{color:var(--mute);font-size:13px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:none;padding:4px 9px;cursor:pointer;font-size:12.5px;color:var(--mute);border-right:1px solid var(--line)}
-.seg button:last-child{border-right:0}
-.seg button[aria-pressed=true]{color:#fff;font-weight:600}
-.empty{padding:40px 16px;text-align:center;color:var(--mute)}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--surf);color:var(--ink);padding:0;width:min(460px,calc(100% - 24px))}
-dialog::backdrop{background:rgba(5,15,20,.5)}
-dialog>div{padding:20px}
-dialog h2{margin:0 0 14px;font-size:20px}
-.f{display:grid;gap:12px}
-.f label{display:grid;gap:4px;font-weight:500;font-size:13.5px}
-.f .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.f .err{color:var(--off);font-size:12.5px;min-height:1em}
-.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
-.hist{list-style:none;margin:12px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
-.hist li{margin:0 0 10px;font-size:13.5px;position:relative}
-.hist li::before{content:"";position:absolute;left:-20px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--c,var(--mute))}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.conn{font-size:12.5px;color:var(--mute);margin-top:18px;text-align:center}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="/app.css">
+<script src="/i18n.js" defer></script>
+<script src="/app.js" defer></script>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <img class="brand-icon" src="/logos/logo-icon.svg" alt="" width="52" height="52">
-  <h1>it-lab-resource-management<small>Equipment inventory · shared lab database</small></h1>
-  <button class="btn" id="refresh">Refresh</button>
-  <button class="btn" id="exp" disabled>Export CSV</button>
-  <button class="btn" id="theme" aria-label="Toggle theme">Theme</button>
-  <button class="btn pri" id="add" disabled>Add equipment</button>
+<img class="brand-icon" src="/logos/logo-icon.svg" alt="" width="52" height="52">
+<h1>IT Lab<small>Resource management / Faculty IT center</small></h1>
+<div class="header-controls">
+<button class="btn" id="theme" aria-label="Switch colour theme"></button>
+<select id="language" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option></select>
+<div id="identity" class="sub"></div>
+<button class="btn" id="logout" hidden>Sign out</button>
+</div>
 </header>
-
-<section class="pipe" aria-label="Status overview">
-  <div class="pipe-top"><div><span class="num" id="total">0</span> <span class="sub">items in the lab</span></div><div class="sub" id="ready"></div></div>
-  <div class="bar" id="bar"></div>
-  <div class="legend" id="legend"></div>
-</section>
-
-<div class="tools">
-  <input id="q" type="search" placeholder="Search name, serial number, location…" aria-label="Search">
-  <select id="cat" aria-label="Category"></select>
+<section id="auth" class="pipe auth" hidden></section>
+<main id="workspace" hidden>
+<nav id="nav" aria-label="Main navigation"></nav>
+<div id="notice" class="notice" hidden></div>
+<div id="panel-heading" class="panel-heading">
+  <div class="panel-heading-text"><h2 id="panel-title"></h2><p id="panel-description"></p></div>
+  <div id="panel-actions" class="panel-actions"></div>
 </div>
-
-<div class="tbl"><table>
-  <thead><tr>
-    <th data-k="name">Equipment ▾</th><th data-k="category">Category</th><th data-k="location">Location</th><th data-k="updated">Updated</th><th>Status</th>
-  </tr></thead>
-  <tbody id="rows"></tbody>
-</table><div class="empty" id="empty" hidden>No equipment matches. Clear the filters or add a new item.</div></div>
-<p class="conn" id="conn"></p>
+<section id="content" aria-labelledby="panel-title" aria-live="polite"></section>
+<p id="connection" class="conn"></p>
+</main>
 </div>
-
-<dialog id="dlgAdd"><div>
-  <h2>Add equipment</h2>
-  <form class="f" id="form" method="dialog" novalidate>
-    <label>Name<input id="fName" required maxlength="80" placeholder="e.g. Oscilloscope Rigol DS1054Z"><span class="err" id="eName"></span></label>
-    <div class="row">
-      <label>Category<select id="fCat"></select></label>
-      <label>Serial number<input id="fSn" maxlength="40" placeholder="SN-0000"></label>
-    </div>
-    <div class="row">
-      <label>Location<input id="fLoc" maxlength="40" placeholder="Room B204"></label>
-      <label>Initial status<select id="fSt"></select></label>
-    </div>
-    <label>Notes<textarea id="fNote" rows="2" maxlength="200"></textarea></label>
-    <div class="acts"><button type="button" class="btn" id="cancel">Cancel</button><button type="submit" class="btn pri">Save equipment</button></div>
+<dialog id="modal"><div id="modal-content"></div></dialog>
+<dialog id="confirmation" class="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+  <form method="dialog">
+    <div class="confirmation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg></div>
+    <h2 id="confirmation-title"></h2>
+    <p id="confirmation-message"></p>
+    <div class="confirmation-actions"><button class="btn" value="cancel" id="confirmation-cancel" autofocus></button><button class="btn pri" value="confirm" id="confirmation-accept"></button></div>
   </form>
-</div></dialog>
-
-<dialog id="dlgInfo"><div id="info"></div></dialog>
-<div class="toast" id="toast" role="status"></div>
-
-<script>
-/* ---------- Config ---------- */
-const API_BASE = "/api";
-const STATUS = {available:{l:"Available",c:"--ok"},in_use:{l:"In use",c:"--use"},maintenance:{l:"Maintenance",c:"--mnt"},out:{l:"Out of service",c:"--off"}};
-const CATS = ["Measurement","Computing","Optics","Chemistry","Safety","Other"];
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const col = k => `var(${STATUS[k].c})`;
-const ago = t => { const m = Math.round((Date.now()-t)/6e4); return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"; };
-
-/* ---------- Data layer ---------- */
-async function apiRequest(url, options){
-  const response = await fetch(url, options);
-  if(!response.ok){
-    const body = await response.json().catch(()=>({}));
-    throw new Error(body.details ? Object.values(body.details).join(" ") : body.error || "Request failed. Please try again.");
-  }
-  return response.status === 204 ? null : response.json();
-}
-
-const Store = {
-  mode:"loading",
-  async list(){
-    const data=await apiRequest(API_BASE+"/equipment");
-    this.mode="api";
-    return data;
-  },
-  create(o){
-    if(this.mode!=="api") throw new Error("Inventory is not connected. Refresh and try again.");
-    return apiRequest(API_BASE+"/equipment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
-  },
-  setStatus(it,st){
-    if(this.mode!=="api") throw new Error("Inventory is not connected. Refresh and try again.");
-    return apiRequest(`${API_BASE}/equipment/${it.id}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:st})});
-  }
-};
-
-/* ---------- State & render ---------- */
-let pendingWrite=false;
-let items=[], f={q:"",cat:"all",st:"all"}, sort={k:"name",dir:1};
-
-function render(){
-  const ready=Store.mode==="api";
-  $("#add").disabled=!ready||pendingWrite;
-  $("#exp").disabled=!ready;
-  $("#refresh").disabled=Store.mode==="loading"||pendingWrite;
-  const total=items.length, cnt=k=>items.filter(i=>i.status===k).length;
-  $("#total").textContent=total;
-  $("#ready").textContent = total ? Math.round(cnt("available")/total*100)+"% available right now" : "";
-  $("#bar").innerHTML = Object.keys(STATUS).map(k=>`<button style="flex:${cnt(k)};background:${col(k)}" data-st="${k}" title="${STATUS[k].l}: ${cnt(k)}" aria-label="Filter ${STATUS[k].l}"></button>`).join("");
-  $("#legend").innerHTML = Object.keys(STATUS).map(k=>`<button class="lg" data-st="${k}" aria-pressed="${f.st===k}"><span class="dot" style="background:${col(k)}"></span>${STATUS[k].l}<b>${cnt(k)}</b></button>`).join("");
-  const q=f.q.toLowerCase();
-  const rows=items.filter(i=>(f.st==="all"||i.status===f.st)&&(f.cat==="all"||i.category===f.cat)&&(!q||[i.name,i.serial,i.location].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>(a[sort.k]===b[sort.k]?0:a[sort.k]>b[sort.k]?1:-1)*sort.dir);
-  $("#empty").hidden=rows.length>0;
-  $("#rows").innerHTML=rows.map(i=>`<tr>
-    <td><button class="name" data-info="${i.id}">${esc(i.name)}</button><div class="sub">${esc(i.serial||"No serial")}</div></td>
-    <td>${esc(i.category)}</td><td>${esc(i.location||"—")}</td><td class="sub">${ago(i.updated)}</td>
-    <td><div class="seg" role="group" aria-label="Status of ${esc(i.name)}">${Object.keys(STATUS).map(k=>`<button ${pendingWrite||!ready?"disabled":""} data-id="${i.id}" data-set="${k}" aria-pressed="${i.status===k}" ${i.status===k?`style="background:${col(k)}"`:""}>${STATUS[k].l}</button>`).join("")}</div></td></tr>`).join("");
-  $("#conn").textContent = Store.mode==="api" ? "Connected to the shared SQLite inventory." : Store.mode==="loading" ? "Loading inventory�" : "Inventory unavailable. Check the server and click Refresh.";
-}
-function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),2200); }
-
-async function changeStatus(id,st){
-  const i=items.findIndex(x=>x.id==id); if(Store.mode!=="api"||pendingWrite||i<0||items[i].status===st) return;
-  pendingWrite=true; render();
-  try{ items[i]=await Store.setStatus(items[i],st); render(); toast(`${items[i].name} → ${STATUS[st].l}`); }
-  catch(e){ toast(e.message); }
-  finally{ pendingWrite=false; render(); }
-}
-function showInfo(id){
-  const it=items.find(x=>x.id==id); if(!it) return;
-  $("#info").innerHTML=`<h2>${esc(it.name)}</h2>
-   <div class="sub">${esc(it.category)} · ${esc(it.serial||"No serial")} · ${esc(it.location||"No location")}</div>
-   ${it.notes?`<p>${esc(it.notes)}</p>`:""}
-   <h3 style="margin:16px 0 0;font-size:14px">Status history</h3>
-   <ul class="hist">${[...it.history].reverse().map(h=>`<li style="--c:${col(h.status)}"><b>${STATUS[h.status].l}</b> <span class="sub">${new Date(h.at).toLocaleString()}</span></li>`).join("")}</ul>
-   <div class="acts"><button class="btn" id="del">Delete item</button><button class="btn pri" id="close">Close</button></div>`;
-  $("#close").onclick=()=>$("#dlgInfo").close();
-  $("#del").onclick=async()=>{ if(!confirm(`Delete "${it.name}" from the inventory?`)) return;
-    if(pendingWrite||Store.mode!=="api") return;
-    pendingWrite=true; $("#del").disabled=true; render();
-    try{ await apiRequest(`${API_BASE}/equipment/${it.id}`,{method:"DELETE"}); items=items.filter(x=>x.id!==it.id); render(); $("#dlgInfo").close(); toast("Equipment deleted"); }catch(e){ toast(e.message); }finally{ pendingWrite=false; $("#del").disabled=false; render(); } };
-  $("#dlgInfo").showModal();
-}
-
-/* ---------- Events ---------- */
-document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-set],[data-st],[data-info],th[data-k]"); if(!t) return;
-  if(t.dataset.set) changeStatus(t.dataset.id,t.dataset.set);
-  else if(t.dataset.st){ f.st=f.st===t.dataset.st?"all":t.dataset.st; render(); }
-  else if(t.dataset.info) showInfo(t.dataset.info);
-  else if(t.dataset.k){ sort=sort.k===t.dataset.k?{k:sort.k,dir:-sort.dir}:{k:t.dataset.k,dir:1}; render(); }
-});
-$("#q").oninput=e=>{f.q=e.target.value;render()};
-$("#cat").onchange=e=>{f.cat=e.target.value;render()};
-$("#add").onclick=()=>{ $("#form").reset(); $("#eName").textContent=""; $("#dlgAdd").showModal(); $("#fName").focus(); };
-$("#cancel").onclick=()=>$("#dlgAdd").close();
-$("#form").onsubmit=async e=>{
-  e.preventDefault();
-  if(pendingWrite) return;
-  const name=$("#fName").value.trim();
-  if(!name){ $("#eName").textContent="Enter a name so the item can be found later."; return; }
-  pendingWrite=true; $("#form button[type=submit]").disabled=true; render();
-  try{
-    const it=await Store.create({name,category:$("#fCat").value,serial:$("#fSn").value.trim(),location:$("#fLoc").value.trim(),status:$("#fSt").value,notes:$("#fNote").value.trim()});
-    items.unshift(it); render(); $("#dlgAdd").close(); toast(`${name} added`);
-  }catch(err){ toast(err.message); }
-  finally{ pendingWrite=false; $("#form button[type=submit]").disabled=false; render(); }
-};
-$("#exp").onclick=()=>{
-  const h=["name","category","serial","location","status","updated"];
-  const csv=[h.join(","),...items.map(i=>h.map(k=>`"${String(k==="updated"?new Date(i[k]).toISOString():k==="status"?STATUS[i[k]].l:i[k]).replace(/"/g,'""')}"`).join(","))].join("\n");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download="inventory.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),0); toast("Inventory exported");
-};
-$("#theme").onclick=()=>{ const r=document.documentElement, dark=getComputedStyle(r).colorScheme.includes("dark")||r.dataset.theme==="dark"; r.dataset.theme=dark?"light":"dark"; };
-
-/* ---------- Init ---------- */
-$("#cat").innerHTML='<option value="all">All categories</option>'+CATS.map(c=>`<option>${c}</option>`).join("");
-$("#fCat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
-$("#fSt").innerHTML=Object.keys(STATUS).map(k=>`<option value="${k}">${STATUS[k].l}</option>`).join("");
-async function loadInventory(){
-  if(pendingWrite) return;
-  Store.mode="loading"; render();
-  try{ items=await Store.list(); }
-  catch(e){ Store.mode="offline"; toast("Could not load inventory. Check the server and click Refresh."); }
-  render();
-}
-$("#refresh").onclick=loadInventory;
-loadInventory();
-</script>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
 </body>
 </html>

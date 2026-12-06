@@ -13,7 +13,10 @@ function createSqliteRepository(dbPath) {
 
   const db = new DatabaseSync(inMemory ? ":memory:" : path.resolve(target));
   db.exec("PRAGMA journal_mode = WAL;");
+  db.exec("PRAGMA busy_timeout = 5000;");
   db.exec(fs.readFileSync(SCHEMA_PATH, "utf8")); // includes PRAGMA foreign_keys = ON
+
+  require("./migrations")(db);
 
   const nowMs = () => Date.now();
 
@@ -23,8 +26,8 @@ function createSqliteRepository(dbPath) {
     "SELECT Status, ChangedAt FROM EquipmentStatusHistory WHERE EquipmentId = ? ORDER BY ChangedAt ASC, Id ASC"
   );
   const insertEquipment = db.prepare(
-    `INSERT INTO Equipment (Name, Category, SerialNumber, Location, Status, Notes, CreatedAt, UpdatedAt)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO Equipment (Name, Category, SerialNumber, Status, Notes, CreatedAt, UpdatedAt)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
   );
   const insertHistory = db.prepare(
     "INSERT INTO EquipmentStatusHistory (EquipmentId, Status, ChangedAt) VALUES (?, ?, ?)"
@@ -38,7 +41,6 @@ function createSqliteRepository(dbPath) {
       name: row.Name,
       category: row.Category,
       serial: row.SerialNumber,
-      location: row.Location,
       status: row.Status,
       notes: row.Notes,
       updated: row.UpdatedAt,
@@ -58,7 +60,7 @@ function createSqliteRepository(dbPath) {
     }
   }
 
-  return {
+  const repository = {
     driver: "sqlite",
 
     async init() {},
@@ -75,7 +77,7 @@ function createSqliteRepository(dbPath) {
       return transaction(() => {
         const t = nowMs();
         const { lastInsertRowid } = insertEquipment.run(
-          e.name, e.category, e.serial ?? null, e.location ?? null, e.status, e.notes ?? null, t, t
+          e.name, e.category, e.serial ?? null, e.status, e.notes ?? null, t, t
         );
         insertHistory.run(lastInsertRowid, e.status, t);
         return toEquipment(selectOne.get(lastInsertRowid));
@@ -96,13 +98,17 @@ function createSqliteRepository(dbPath) {
     },
 
     async remove(id) {
-      return deleteEquipment.run(id).changes > 0;
+      return transaction(() => {
+        db.prepare("DELETE FROM Stock WHERE EquipmentId=?").run(id);
+        return deleteEquipment.run(id).changes > 0;
+      });
     },
 
     async close() {
       db.close();
     }
   };
+  return require("./management-repository")(db, repository, transaction);
 }
 
 module.exports = { createSqliteRepository };

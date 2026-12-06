@@ -6,7 +6,10 @@
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "admin:create": "node backend/admin-create.js",
+    "db:backup": "node backend/lib/backup.js",
+    "inventory:classify": "node backend/classify-inventory.js"
   },
   "engines": {
     "node": ">=22.13.0"

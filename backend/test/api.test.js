@@ -1,92 +1,148 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const { once } = require("node:events");
-const fs = require("node:fs");
-const path = require("node:path");
-const { app, createApp } = require("../server");
-const { createSqliteRepository } = require("../../database/sqlite-repository");
-
-async function inventoryApi(t) {
-  const repository = createSqliteRepository(":memory:");
-  const server = createApp({ repository }).listen(0, "127.0.0.1");
-  await once(server, "listening");
-  t.after(async () => {
-    await new Promise(resolve => server.close(resolve));
-    await repository.close();
-  });
-  return (route, options) => fetch(`http://127.0.0.1:${server.address().port}${route}`, options);
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {once}=require('node:events');
+const {createApp}=require('../server');
+const {createSqliteRepository}=require('../../database/sqlite-repository');
+const {hashPassword}=require('../lib/security');
+const PASSWORD='Test-password-123!';
+async function fixture(t){
+ const repo=createSqliteRepository(':memory:');const admin=repo.createAdmin('Admin','admin@example.test',await hashPassword(PASSWORD));
+ const manager=repo.createManager(admin,{firstName:'Test',lastName:'Manager',email:'manager@example.test'},await hashPassword(PASSWORD));
+ const students=[];for(let i=0;i<2;i++){
+   const pending=repo.registerStudent({firstName:'Student',lastName:String(i),email:`student${i}@example.test`},await hashPassword(PASSWORD));
+   students.push(repo.reviewStudent(manager,pending.id,{action:'approve'}));
+ }
+ const server=createApp({repository:repo}).listen(0,'127.0.0.1');await once(server,'listening');
+ t.after(async()=>{await new Promise(resolve=>server.close(resolve));await repo.close();});
+ const base=`http://127.0.0.1:${server.address().port}`;
+ const call=async(route,method='GET',body,session={},headers={})=>{
+  const response=await fetch(base+'/api'+route,{method,headers:{'Content-Type':'application/json','Cookie':session.cookie||'','X-CSRF-Token':session.csrf||'',...headers},body:body===undefined?undefined:JSON.stringify(body)});
+  const data=await response.json();return {status:response.status,data,response};
+ };
+ const login=async email=>{const result=await call('/login','POST',{email,password:PASSWORD});assert.equal(result.status,200);return {csrf:result.data.csrf,cookie:result.response.headers.get('set-cookie').split(';')[0]};};
+ const sessions={admin:await login(admin.email),manager:await login(manager.email),student:await login(students[0].email),other:await login(students[1].email)};
+ const create=async(quantity=5,extra={})=>{const result=await call('/equipment','POST',{name:'Arduino',category:'Computing',quantity,...extra},sessions.manager);assert.equal(result.status,201,JSON.stringify(result.data));return result.data;};
+ const demand=async(item,quantity,session=sessions.student)=>{const result=await call('/requests','POST',{purpose:'Faculty project',dueAt:new Date(Date.now()+7*86400000).toISOString(),items:[{equipmentId:item.id,quantity}]},session);assert.equal(result.status,201,JSON.stringify(result.data));return result.data;};
+ return {repo,admin,manager,students,call,login,sessions,create,demand,base};
 }
-
-test("serves the supplied frontend and completes the inventory workflow", async t => {
-  const request = await inventoryApi(t);
-  for (const route of ["/", "/index.html", "/frontend/index.html"]) {
-    const response = await request(route);
-    assert.equal(response.status, 200);
-    assert.equal(await response.text(), fs.readFileSync(path.join(__dirname, "..", "..", "frontend", "index.html"), "utf8"));
-  }
-  assert.deepEqual(await (await request("/api/health")).json(), { status: "ok", database: "sqlite" });
-  assert.deepEqual(await (await request("/api/equipment")).json(), []);
-  const created = await request("/api/equipment", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: "  Lab computer  ", category: "Computing", serial: "PC-001", location: "B101", status: "available", notes: "Shared computer" })
-  });
-  assert.equal(created.status, 201);
-  const item = await created.json();
-  assert.equal(item.name, "Lab computer");
-  assert.equal(item.serial, "PC-001");
-  assert.equal(item.history.length, 1);
-  assert.equal(typeof item.updated, "number");
-  for (let i = 0; i < 2; i++) {
-    const response = await request(`/api/equipment/${item.id}`, {
-      method: "PATCH", headers: { "Content-Type": "application/json" }, body: '{"status":"maintenance"}'
-    });
-    assert.equal(response.status, 200);
-    const updated = await response.json();
-    assert.equal(updated.status, "maintenance");
-    assert.deepEqual(updated.history.map(h => h.status), ["available", "maintenance"]);
-  }
-  assert.equal((await (await request("/api/equipment")).json())[0].status, "maintenance");
-  assert.equal((await request(`/api/equipment/${item.id}`, { method: "DELETE" })).status, 204);
-  assert.deepEqual(await (await request("/api/equipment")).json(), []);
-  assert.equal((await request(`/api/equipment/${item.id}`, { method: "DELETE" })).status, 404);
+test('student registration requires review; only admin creates managers; session and CSRF permissions',async t=>{
+ const f=await fixture(t),{call,sessions:s}=f;
+ assert.equal((await call('/equipment')).status,401);
+ assert.equal((await call('/login','POST',{email:'admin@example.test',password:'wrong'})).status,401);
+ assert.equal((await call('/equipment','POST',{},s.student)).status,403);
+ assert.equal((await call('/equipment','POST',{},s.manager,{'X-CSRF-Token':'wrong'})).status,403);
+ assert.equal((await call('/users/managers','POST',{firstName:'No',lastName:'Access',email:'bad@example.test',password:'short'},s.manager)).status,403);
+ const created=await call('/users/managers','POST',{firstName:'New',lastName:'Manager',email:'newmanager@example.test',password:'short'},s.admin);
+ assert.equal(created.status,201);assert.equal(created.data.role,'manager');assert.equal(created.data.status,'active');
+ const registered=await call('/register','POST',{firstName:'New',lastName:'Student',email:'new@example.test',password:'short',role:'admin',active:true});
+ assert.equal(registered.status,200);assert.equal(registered.data.user.role,'student');assert.equal(registered.data.user.status,'pending');
+ const pending={csrf:registered.data.csrf,cookie:registered.response.headers.get('set-cookie').split(';')[0]};
+ assert.equal((await call('/equipment','GET',undefined,pending)).status,403);
+ assert.equal((await call('/requests','POST',{},pending)).status,403);
+ assert.equal((await call('/session','GET',undefined,pending)).data.user.status,'pending');
+ assert.equal((await call('/users/'+registered.data.user.id,'PATCH',{active:true},s.manager)).status,409);
+ assert.equal((await call('/users/'+registered.data.user.id+'/review','POST',{action:'approve'},s.student)).status,403);
+ assert.equal((await call('/users/'+registered.data.user.id+'/review','POST',{action:'reject',note:''},s.manager)).status,400);
+ assert.equal((await call('/users/'+registered.data.user.id+'/review','POST',{action:'reject',note:'Please contact the faculty office.'},s.manager)).status,200);
+ assert.equal((await call('/session','GET',undefined,pending)).data.user.status,'rejected');
+ assert.equal((await call('/equipment','GET',undefined,pending)).status,403);
+ assert.equal((await call('/users/'+registered.data.user.id+'/review','POST',{action:'approve'},s.manager)).status,200);
+ assert.equal((await call('/equipment','GET',undefined,pending)).status,200);
+ assert.equal((await call('/register','POST',{firstName:'Duplicate',lastName:'Student',email:'NEW@example.test',password:'short'})).status,409);
+ assert.equal((await call('/register','POST',{firstName:'',lastName:'Student',email:'invalid',password:'short'})).status,400);
+ assert.equal((await call('/settings','PATCH',{borrowLimit:10,collectionHours:24},s.manager)).status,403);
+ assert.equal((await call('/users/'+f.students[0].id,'PATCH',{active:false},s.manager)).status,200);
+ assert.equal((await call('/equipment','GET',undefined,s.student)).status,401);
+ assert.equal((await call('/logout','POST',{},s.admin)).status,200);
+ assert.equal((await call('/users','GET',undefined,s.admin)).status,401);
+});
+test('pending requests do not allocate stock; approval, handover and partial condition returns',async t=>{
+ const f=await fixture(t),{call,sessions:s}=f,item=await f.create(5),request=await f.demand(item,5);
+ let inventory=(await call('/equipment','GET',undefined,s.manager)).data;assert.equal(inventory[0].available,5);
+ assert.equal((await call(`/requests/${request.id}/action`,'POST',{action:'approve'},s.student)).status,403);
+ assert.deepEqual((await call('/requests','GET',undefined,s.other)).data,[]);
+ assert.equal((await call(`/requests/${request.id}/action`,'POST',{action:'approve'},s.manager)).status,200);
+ inventory=(await call('/equipment','GET',undefined,s.manager)).data;assert.equal(inventory[0].available,0);assert.equal(inventory[0].reserved,5);assert.equal(inventory[0].borrowed,0);
+ assert.equal((await call('/equipment/'+item.id,'PATCH',{quantity:4,maintenance:0,missing:0,unavailable:0,note:'Reduce'},s.manager)).status,409);
+ assert.equal((await call(`/requests/${request.id}/returns`,'POST',{items:[]},s.manager)).status,409);
+ assert.equal((await call(`/requests/${request.id}/action`,'POST',{action:'handover'},s.manager)).status,200);
+ const returnsRoute=`/requests/${request.id}/returns`;
+ assert.equal((await call(returnsRoute,'POST',{items:[{equipmentId:item.id,good:0,damaged:1,missing:0,note:''}]},s.manager)).status,400);
+ let result=await call(returnsRoute,'POST',{items:[{equipmentId:item.id,good:2,damaged:1,missing:0,note:'One board damaged'}]},s.manager);assert.equal(result.status,200);assert.equal(result.data.status,'borrowed');assert.equal(result.data.items[0].outstanding,2);
+ result=await call(returnsRoute,'POST',{items:[{equipmentId:item.id,good:1,damaged:0,missing:1,note:'One board lost'}]},s.manager);assert.equal(result.data.status,'completed');
+ inventory=(await call('/equipment','GET',undefined,s.manager)).data;assert.deepEqual([inventory[0].available,inventory[0].maintenance,inventory[0].missing,inventory[0].borrowed],[3,1,1,0]);
+ assert.equal((await call('/requests','POST',{purpose:'Another project',dueAt:new Date(Date.now()+86400000).toISOString(),items:[{equipmentId:item.id,quantity:1}]},s.student)).status,409);
+ const missing=result.data.returns.find(r=>r.missing).id;
+ assert.equal((await call('/returns/'+missing+'/resolve','POST',{note:'Incident settled by faculty'},s.manager)).status,200);
+ assert.equal((await call('/allowance','GET',undefined,s.student)).data.blocked,false);
+ const dashboard=(await call('/dashboard','GET',undefined,s.manager)).data;assert.equal(dashboard.popular[0].units,5);assert.equal(dashboard.timeline.length,30);
+ assert.equal((await call('/equipment/'+item.id,'DELETE',{},s.manager)).status,200);
+ assert.deepEqual((await call('/equipment','GET',undefined,s.manager)).data,[]);
+ assert.equal((await call('/requests','GET',undefined,s.student)).data[0].items[0].name,'Arduino');
+ const archiveEvent=(await call('/audit','GET',undefined,s.admin)).data.find(a=>a.action==='equipment_archived');assert.equal(archiveEvent.context.equipment.name,'Arduino');
+ const returnEvent=(await call('/audit','GET',undefined,s.admin)).data.find(a=>a.action==='returned');assert.equal(returnEvent.context.loan.items[0].name,'Arduino');
+});
+test('simultaneous approvals cannot overbook and reservations count toward borrowing limits',async t=>{
+ const f=await fixture(t),{call,sessions:s}=f,item=await f.create(3);
+ const a=await f.demand(item,3),b=await f.demand(item,3,s.other);
+ const results=await Promise.all([call(`/requests/${a.id}/action`,'POST',{action:'approve'},s.manager),call(`/requests/${b.id}/action`,'POST',{action:'approve'},s.manager)]);
+ assert.deepEqual(results.map(r=>r.status).sort(),[200,409]);
+ assert.equal((await call('/settings','PATCH',{borrowLimit:2,collectionHours:24},s.admin)).status,200);
+ const studentSession=results[0].status===200?s.student:s.other;
+ assert.equal((await call('/requests','POST',{purpose:'Too many',dueAt:new Date(Date.now()+86400000).toISOString(),items:[{equipmentId:item.id,quantity:1}]},studentSession)).status,409);
+ assert.equal((await call('/equipment','POST',{name:'Serial device',category:'Computing',quantity:2,serial:'PC1'},s.manager)).status,400);
+});
+test('validation, unknown routes, public frontend and origin restrictions',async t=>{
+ const f=await fixture(t),{call,sessions:s}=f;
+ assert.equal((await fetch(f.base)).status,200);
+ assert.equal((await fetch(f.base+'/app.js')).status,200);
+ assert.equal((await call('/unknown')).status,404);
+ assert.equal((await call('/equipment/no','PATCH',{},s.manager)).status,400);
+ assert.equal((await call('/equipment','POST',{name:'',category:'Computing'},s.manager)).status,400);
+ assert.equal((await call('/equipment','POST',{name:'Board',category:'Computing',quantity:-1},s.manager)).status,400);
+ assert.equal((await call('/equipment','POST',{name:'Board',category:'Computing'},s.manager,{'Origin':'https://untrusted.example'})).status,403);
+ const invalid=await fetch(f.base+'/api/equipment',{method:'POST',headers:{'Content-Type':'application/json'},body:'{invalid'});assert.equal(invalid.status,400);
+ const huge=await fetch(f.base+'/api/equipment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({notes:'x'.repeat(40000)})});assert.equal(huge.status,413);
 });
 
-test("rejects invalid writes and malformed JSON without changing inventory", async t => {
-  const request = await inventoryApi(t);
-  for (const body of ['{"name":"","category":"Computing","status":"available"}', '{"name":"PC","category":"bad","status":"available"}', '{"name":"PC","category":"Computing","status":"bad"}', 'null', '{broken']) {
-    const response = await request("/api/equipment", { method: "POST", headers: { "Content-Type": "application/json" }, body });
-    assert.equal(response.status, 400);
-    assert.equal(typeof (await response.json()).error, "string");
-  }
-  const oversized = await request("/api/equipment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ notes: "x".repeat(17000) }) });
-  assert.equal(oversized.status, 413);
-  assert.deepEqual(await (await request("/api/equipment")).json(), []);
-  assert.equal((await request("/api/equipment/999", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: '{"status":"out"}' })).status, 404);
+test('managers edit equipment details without changing allocations or losing history',async t=>{
+ const f=await fixture(t),{call,sessions:s}=f;
+ const item=await f.create(5,{lot:'1',articleNumber:'12'});
+ assert.equal('location' in item,false);assert.equal(item.lot,'1');assert.equal(item.articleNumber,'12');
+ const r=await f.demand(item,2);await call(`/requests/${r.id}/action`,'POST',{action:'approve'},s.manager);
+ const route=`/equipment/${item.id}/details`;
+ assert.equal((await call(route,'PATCH',{name:'Unauthorized'},s.student)).status,403);
+ assert.equal((await call(route,'PATCH',{quantity:99},s.manager)).status,400);
+ assert.equal((await call(route,'PATCH',{name:''},s.manager)).status,400);
+ assert.equal((await call(route,'PATCH',{serial:'PC1'},s.manager)).status,400);
+ const edited=await call(route,'PATCH',{name:'Arduino laboratory board',category:'Measurement',lot:'2',articleNumber:'8',notes:'Updated designation'},s.manager);
+ assert.equal(edited.status,200);assert.equal(edited.data.name,'Arduino laboratory board');
+ assert.deepEqual([edited.data.quantity,edited.data.reserved,edited.data.available],[5,2,3]);assert.equal(edited.data.history.length,1);
+ assert.equal((await call('/requests','GET',undefined,s.student)).data[0].items[0].name,'Arduino laboratory board');
+ const log=(await call('/audit','GET',undefined,s.admin)).data.find(a=>a.action==='equipment_edited');
+ assert.equal(log.actor,'Test Manager');assert.equal(log.equipmentId,item.id);assert.equal(log.details.before.lot,'1');assert.equal(log.details.after.lot,'2');
+ assert.equal(log.context.equipment.name,'Arduino laboratory board');assert.equal(log.context.equipment.lot,'2');
+ const unique=await f.create(1,{name:'Unique device',serial:'PC-1'});
+ const other=await f.create(1,{name:'Other device',serial:'PC-2'});
+ assert.equal((await call(`/equipment/${other.id}/details`,'PATCH',{serial:unique.serial},s.admin)).status,409);
+ assert.equal((await call(route,'PATCH',{lot:'x'.repeat(41)},s.manager)).status,400);
 });
 
-test("rejects malformed equipment IDs without querying the database", async t => {
-  const server = app.listen(0, "127.0.0.1");
-  await once(server, "listening");
-  t.after(() => new Promise(resolve => server.close(resolve)));
-
-  const response = await fetch(
-    `http://127.0.0.1:${server.address().port}/api/equipment/not-an-id`,
-    { method: "PATCH", headers: { "Content-Type": "application/json" }, body: '{"status":"out"}' }
-  );
-
-  assert.equal(response.status, 400);
-  assert.deepEqual(await response.json(), {
-    error: "Equipment ID must be a positive integer."
-  });
-});
-
-test("returns a JSON 404 for unknown API routes", async t => {
-  const server = app.listen(0, "127.0.0.1");
-  await once(server, "listening");
-  t.after(() => new Promise(resolve => server.close(resolve)));
-
-  const response = await fetch(`http://127.0.0.1:${server.address().port}/api/unknown`);
-
-  assert.equal(response.status, 404);
-  assert.deepEqual(await response.json(), { error: "API endpoint not found." });
+test('activity visibility: admin sees all, manager only students, student no internal staff activity',async t=>{
+ const f=await fixture(t),{call,sessions:s}=f,item=await f.create(3),r=await f.demand(item,2);
+ await call(`/requests/${r.id}/action`,'POST',{action:'approve',note:'Internal decision'},s.manager);
+ await call(`/requests/${r.id}/action`,'POST',{action:'handover'},s.admin);
+ const returned=await call(`/requests/${r.id}/returns`,'POST',{items:[{equipmentId:item.id,good:1,damaged:0,missing:0,note:'Good condition'}]},s.manager);
+ assert.equal(returned.data.history.some(h=>['Test Manager','Admin'].includes(h.actor)),false);
+ const adminLog=(await call('/audit','GET',undefined,s.admin)).data;
+ assert.ok(adminLog.some(a=>a.actor==='Admin'));assert.ok(adminLog.some(a=>a.actor==='Test Manager'));assert.ok(adminLog.some(a=>a.actor==='Student 0'));
+ const managerLog=(await call('/audit','GET',undefined,s.manager)).data;assert.ok(managerLog.length);assert.ok(managerLog.every(a=>a.actor.startsWith('Student ')));
+ const requestEvent=managerLog.find(a=>a.action==='requested');assert.equal(requestEvent.context.loan.studentName,'Student 0');assert.equal(requestEvent.context.loan.items[0].name,'Arduino');assert.equal(requestEvent.context.loan.items[0].quantity,2);
+ const registrationEvent=managerLog.find(a=>a.action==='student_registered');assert.equal(registrationEvent.context.account.email,'student1@example.test');
+ assert.equal((await call('/audit','GET',undefined,s.student)).status,403);
+ const studentRequest=(await call('/requests','GET',undefined,s.student)).data[0];assert.deepEqual(studentRequest.history,[]);assert.equal('actor' in studentRequest.returns[0],false);
+ const managerRequest=(await call('/requests','GET',undefined,s.manager)).data[0];assert.ok(managerRequest.history.every(h=>h.actor==='Student 0'));assert.equal('actor' in managerRequest.returns[0],false);
+ const adminRequest=(await call('/requests','GET',undefined,s.admin)).data[0];assert.ok(adminRequest.history.some(h=>h.actor==='Test Manager'));assert.equal(adminRequest.returns[0].actor,'Test Manager');
+ const cancelled=await call(`/requests/${r.id}/action`,'POST',{action:'cancel'},s.student);assert.equal(cancelled.status,409);
+ assert.ok((await call('/users','GET',undefined,s.manager)).data.every(u=>u.role==='student'));
 });

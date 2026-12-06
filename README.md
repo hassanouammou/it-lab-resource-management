@@ -4,161 +4,128 @@
 
 # IT Lab Resource Management
 
-A web application for managing the equipment of an IT laboratory. Keep an inventory of electronic components, development boards, tools and other equipment, track their availability, and consult their status history.
+Equipment inventory and borrowing management for the **IT Centre of Excellence at the Faculty of Sciences, Agadir**. Students request equipment for practical work, projects and final-year projects; teachers prepare requests for teaching sessions. Managers approve requests, confirm collection and record returns.
 
-Built collaboratively as a Cloud Computing project and deployed on an **AWS EC2 Ubuntu server**.
+[Open the application](https://it-lab.hassanouammou.com) · [Application guide](docs/user-guide.md) · [Deployment guide](deployment/README.md)
 
-**[Open the application](http://3.89.244.113)**
+## Screenshots
+
+Actual application screens in French, using a separate demonstration database. Names, accounts, quantities and loans shown below are sample data.
+
+### Equipment inventory
+
+Search equipment, filter categories, check quantities and manage product details.
+
+![Equipment inventory with category filters, stock quantities and editing actions](docs/screenshots/inventory.png)
+
+### Loans and requests
+
+Review pending requests, confirm physical handover and record returns.
+
+![Manager workspace showing pending, approved and borrowed requests](docs/screenshots/requests.png)
+
+### Manager dashboard
+
+Follow available, reserved and borrowed stock, popular equipment and overdue loans.
+
+![Manager dashboard with stock distribution and borrowing charts](docs/screenshots/dashboard.png)
 
 ## Features
 
-- Register equipment with a name, category, serial number, location and notes.
-- Search by name, serial number or location.
-- Filter by category and status, and sort the inventory table.
-- Change equipment status and view its dated history.
-- Delete equipment and its associated history.
-- Export the full inventory as CSV.
-- Refresh shared inventory and switch between light and dark themes.
-- Keep data in SQLite across server restarts.
+- **Equipment and categories:** create, edit and delete products and categories; track lot, article reference, serial number and observations; search, filter and export CSV.
+- **Stock quantities:** track available, reserved, borrowed, maintenance and missing units. Adjust counts with an explanation and mark legacy stock for verification.
+- **Controlled accounts:** the admin creates managers; students and teachers register, then wait for staff to verify their identity and approve their role.
+- **Borrowing:** multi-product requests, approval, collection deadlines, physical handover, partial returns and printable handover/return sheets.
+- **Return conditions:** good units become available, damaged units enter maintenance, and missing units require incident resolution.
+- **Personal profiles:** update first/last names and change passwords.
+- **Reporting:** stock and borrowing dashboards, overdue tracking and activity visibility based on role.
+- **Interface:** French/English, light/dark themes and responsive layouts.
 
-## Technology stack
+### Roles
 
-| Layer | Technologies |
+| Role | Main responsibilities |
 | --- | --- |
-| Frontend | HTML5, CSS3, vanilla JavaScript, Fetch API |
-| Backend | Node.js, Express, REST API with JSON |
-| Database | SQLite through Node's built-in `node:sqlite` |
-| Tests | `node:test`, `node:assert` |
-| Hosting | AWS EC2, Ubuntu, Nginx, systemd |
+| Admin | All management functions, manager accounts and borrowing rules |
+| Manager | Equipment, categories, student/teacher account approval, requests, handovers and returns |
+| Student | Browse inventory and manage their own TP, project or PFE requests |
+| Teacher | Browse inventory and manage their own teaching-session requests |
+
+Permissions are enforced by the API. Admins can view all internal activity; managers see activity performed by students and teachers. Students and teachers can access their own loans, but cannot read the internal activity log.
 
 ## Run locally
 
-**Requirements:** Node.js **22.13 or newer**, with npm.
-
-From the project root:
+Requires **Node.js 22.13 or newer** and npm. Production runs Node.js 24.
 
 ```sh
 npm ci
+npm run admin:create
 npm start
 ```
 
-Open **http://localhost:3000**. The Node server serves both the interface and the API; a separate frontend server is not required.
+Open **http://localhost:3000**. The same server serves the frontend and API; no separate frontend process is needed.
 
-SQLite automatically creates the database and tables on first startup. A fresh checkout starts with an empty inventory because database files are excluded from Git.
+`admin:create` prompts for the initial administrator's name, email and password. Run it only once per database. There are no default credentials. For an existing installation, use `npm start` directly.
 
-### Optional configuration
+The SQLite database is created automatically at `data/labinventory.db`. Database files and accounts are **not included in Git**: a fresh checkout starts with an empty inventory. The [source CSV](database/inventaire_laboratoire_photos.csv) documents 178 photographed products, but is not imported automatically.
 
-Copy `.env.example` to `.env`:
+### Configuration
+
+Optionally copy `.env.example` to `.env`:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-On Linux or macOS, use `cp .env.example .env`.
-
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `PORT` | `3000` | Application port |
-| `HOST` | `0.0.0.0` | Address on which the Node server listens |
-| `SQLITE_PATH` | `data/labinventory.db` | SQLite database location |
+| `PORT` | `3000` | Web server port |
+| `HOST` | `0.0.0.0` | Listening address; `.env.example` uses `127.0.0.1` |
+| `SQLITE_PATH` | `data/labinventory.db` | Persistent SQLite database |
+| `BACKUP_DIR` | Backups folder next to the database | SQLite snapshots |
+| `COOKIE_SECURE` | `false` | Set to `true` behind HTTPS |
 
-The server loads the root `.env` file at startup. Existing environment variables take precedence. Relative database paths are resolved from the working directory.
-
-## Project structure
+## How borrowing works
 
 ```text
-frontend/
-  index.html                       Interface, CSS and browser JavaScript
-  public/logos/                    Logos, favicons and sharing images
-backend/
-  server.js                        Express server and API routes
-  lib/validation.js                Equipment input validation
-  test/                            API, validation and database tests
-database/
-  schema.sql                       SQLite tables, constraints and indexes
-  sqlite-repository.js             Data access and transactions
-  inventaire_laboratoire_photos.csv Source inventory
-deployment/                       Server configuration and operations guide
-data/                             Local database files, excluded from Git
-.env.example                       Example configuration
-package.json                       Dependencies and npm commands
-package-lock.json                  Locked dependency versions
+Request → Pending → Manager approval → Reserved → Physical handover → Borrowed → Returns
 ```
 
-Public files are served from `frontend/public/`: for example, `/logos/logo.svg`. Backend source files and database files are not served as public assets.
+Pending requests do not reserve stock. Approval checks availability and eligibility inside a transaction; physical handover confirms that the borrower collected the equipment. Reservations expire if not collected within the deadline.
 
-## How it works
+The default student limit is **5 units**, including approved reservations. Overdue loans and unresolved missing-equipment incidents block additional requests and collection. Teachers do not use the student quantity cap. Partial returns record good, damaged and missing quantities separately.
 
-```mermaid
-flowchart LR
-    Browser[Browser interface] -->|JSON requests| API[Express API]
-    API -->|Validated SQL operations| Database[(SQLite)]
-    Database --> API
-    API --> Browser
+Deleting equipment or accounts preserves historical records through archiving. Allocated equipment and accounts with outstanding borrowed units cannot be deleted. A deleted account's email can be reused for a separate new account.
+
+See the [application guide](docs/user-guide.md) for detailed rules, account management, stock verification and the API reference.
+
+## Technology and structure
+
+**Frontend:** HTML, CSS and JavaScript. **Backend:** Node.js and Express. **Database:** SQLite through `node:sqlite`. **Hosting:** AWS EC2, Nginx, systemd and Let's Encrypt HTTPS.
+
+```text
+frontend/       Application shell, styles, browser logic, translations and logos
+backend/        Express API, authorization, CLI tools and tests
+database/       SQLite schema, migrations, repositories and source inventory CSV
+deployment/     Nginx/systemd configuration and deployment instructions
+docs/           Application guide and screenshots
+data/           Local database and backups (ignored by Git)
 ```
 
-Each inventory record represents one equipment entry. SQLite stores its details and a separate history of status changes. Creation and status changes use transactions; deleting equipment also deletes its history through a foreign-key cascade.
-
-| Field | Details |
-| --- | --- |
-| Name | Required, up to 80 characters |
-| Category | Measurement, Computing, Optics, Chemistry, Safety or Other |
-| Serial number | Optional, up to 40 characters |
-| Location | Optional, up to 40 characters |
-| Status | `available`, `in_use`, `maintenance` or `out` |
-| Notes | Optional, up to 200 characters |
-
-IDs and creation/update timestamps are generated automatically. API timestamps use Unix milliseconds.
-
-### Source inventory
-
-The [inventory CSV](database/inventaire_laboratoire_photos.csv) contains **178 products**. These products were imported into the current inventory. Missing categories were assigned `Other` and missing statuses `available`; other missing fields were left empty.
-
-The CSV is a source document, not a database backup. It is **not automatically imported** when the application starts. Actual inventory changes are stored in SQLite.
-
-## REST API
-
-All API routes use `/api`. Write requests use `Content-Type: application/json`.
-
-| Method | Endpoint | Result |
-| --- | --- | --- |
-| GET | `/api/health` | Checks the API and SQLite connection |
-| GET | `/api/equipment` | Lists equipment with status history |
-| POST | `/api/equipment` | Creates equipment; returns `201` |
-| PATCH | `/api/equipment/:id` | Changes its status |
-| DELETE | `/api/equipment/:id` | Deletes equipment and history; returns `204` |
-
-Create requests require `name`, `category` and `status`; `serial`, `location` and `notes` are optional. Status updates accept a body such as `{ "status": "maintenance" }`.
-
-Invalid input returns `400`, missing equipment returns `404`, oversized bodies return `413`, and unexpected server failures return `500`. JSON request bodies are limited to 16 KB.
-
-## Tests
+## Checks and maintenance
 
 ```sh
-npm test
+npm test                              # 35 automated tests using isolated databases
+npm run db:backup                     # Create a consistent SQLite snapshot
+npm run inventory:classify            # Preview source-based category classification
+npm run inventory:classify -- --apply # Back up, classify matching products and clean unused categories
 ```
 
-The test suite covers input validation, API responses, equipment creation, status changes, history, deletion, cascade behavior and persistence after reopening SQLite. Tests use isolated databases and preserve the actual inventory.
+Tests cover permissions, registration, profiles, stock allocation, borrowing rules, returns, category management, account deletion, migrations, backups and persistence. Classification updates matching equipment categories; it does not import products or change quantities.
 
-## AWS deployment
+The server creates a backup before startup when the latest snapshot is older than 24 hours, and daily while running. Protect snapshots like the database and keep an additional copy outside the server.
 
-The application runs on Ubuntu in AWS EC2:
+## Deployment
 
-```text
-Browser -> Nginx :80 -> Node.js 127.0.0.1:3000 -> SQLite
-```
+The application is hosted at **https://it-lab.hassanouammou.com**. Nginx redirects HTTP to HTTPS; session cookies are marked Secure and the Let's Encrypt certificate renews automatically.
 
-- **Application:** `/opt/it-lab-resource-management/current`, linked to a versioned release.
-- **Persistent database:** `/var/lib/it-lab-resource-management/labinventory.db`.
-- **Service:** `it-lab-resource-management`, enabled at boot with automatic restart.
-- **Public endpoint:** http://3.89.244.113 (HTTP).
-
-Application releases and persistent data are stored separately so updating the code does not replace the inventory. The current endpoint uses the instance's public IP; update the link if that address changes.
-
-See the [deployment guide](deployment/README.md) for service commands and update instructions. A domain, HTTPS and off-server database backups remain to be configured.
-
-## Current scope
-
-This version manages equipment and status history. Quantities, user accounts, administrator/responsible/student roles, and borrowing requests are planned for a later version. Authentication is not implemented in the current application.
-
-Keep `.env`, database files and `node_modules/` out of version control; `.gitignore` already excludes them.
+See the [deployment guide](deployment/README.md) for service commands, persistent data paths, updates, certificate renewal and rollback.

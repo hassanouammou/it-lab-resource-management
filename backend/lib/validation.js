@@ -22,14 +22,15 @@ class ValidationError extends Error {
   }
 }
 
-function validateEquipment(input, { allowPartial = false } = {}) {
+function validateEquipment(input, { allowPartial = false, categories = CATEGORIES } = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw new ValidationError({ body: "A JSON object is required." });
   }
 
   const errors = {};
+  if(Object.prototype.hasOwnProperty.call(input,"location"))errors.location="Equipment location is no longer used.";
   const equipment = {};
-  const fields = ["name", "category", "serial", "location", "status", "notes"];
+  const fields = ["name", "category", "serial", "status", "notes"];
 
   if (allowPartial && !Object.prototype.hasOwnProperty.call(input, "status")) {
     errors.status = "Status is required.";
@@ -50,7 +51,7 @@ function validateEquipment(input, { allowPartial = false } = {}) {
         equipment.name = value.trim();
       }
     } else if (field === "category") {
-      if (typeof value !== "string" || !CATEGORIES.has(value)) {
+      if (typeof value !== "string" || !categories.has(value)) {
         errors.category = "Choose a valid equipment category.";
       } else {
         equipment.category = value;
@@ -61,8 +62,8 @@ function validateEquipment(input, { allowPartial = false } = {}) {
       } else {
         equipment.status = value;
       }
-    } else if (["serial", "location", "notes"].includes(field)) {
-      const maxLength = field === "serial" ? 40 : field === "location" ? 40 : 200;
+    } else if (["serial", "notes"].includes(field)) {
+      const maxLength = field === "serial" ? 40 : 200;
       if (value !== undefined && value !== null && typeof value !== "string") {
         errors[field] = `${field} must be a string.`;
       } else if (typeof value === "string" && value.trim().length > maxLength) {

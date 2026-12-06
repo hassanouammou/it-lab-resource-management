@@ -1,179 +1,179 @@
-﻿Nom,Catégorie,Numéro de série,Emplacement,Statut,Notes,Lot (source),N° article (source)
-Fils de prototypage Femelle-Femelle,null,null,null,null,null,1,1
-Fils de prototypage Mâle Femelle,null,null,null,null,null,1,2
-Batterie 9V compacte,null,null,null,null,null,1,3
-Batterie lithium-polymère rechargeable 3.7V,null,null,null,null,null,1,4
-Carte microcontrôleur avec câble USB (ARDUINO NANO),null,null,null,null,null,1,5
-Carte microcontrôleur standard (ARDUINO UNO),null,null,null,null,null,1,6
-Afficheur LCD générique 16x2,null,null,null,null,null,1,7
-Afficheur tactile LCD 3.5 pour carte électronique,null,null,null,null,null,1,8
-"Sonde pour PH, BNC Electrode (6 cartes)",null,null,null,null,null,1,9
-Ventilateur de refroidissement pour carte électronique RASBERRY,null,null,null,null,null,1,10
-Télécommande infrarouge pour carte électronique,null,null,null,null,null,1,11
-"Capteur couleur, luminosité, proximité et de mouvement (APDS-9960)",null,null,null,null,null,1,12
-Bouton poussoir compact,null,null,null,null,null,1,13
-Capteur de vibration Piézoélectrique,null,null,null,null,null,1,14
-Capteur numérique Température & Humidité compact (DHT22),null,null,null,null,null,1,15
-Capteur de pression hydraulique,null,null,null,null,null,1,16
-Capteur ultrasonique polyvalent (HCSR04),null,null,null,null,null,1,17
-Capteur numérique Température & Humidité haute précision,null,null,null,null,null,1,18
-Relais Statique (HW-883),null,null,null,null,null,1,19
-Module 2 relais statiques 5V,null,null,null,null,null,1,20
-Détecteur de mouvement infrarouge PIR (HC-SR 501),null,null,null,null,null,1,21
-Adaptateur pour module de communication sans fil (NRF24L01),null,null,null,null,null,1,22
-NRF 24L01 avec antenne Emetteur-Récepteur 2.4Ghz,null,null,null,null,null,1,null
-Capteur de température analogique (LM35),null,null,null,null,null,1,23
-"Capteur environnemental (température, humidité, pression)",null,null,null,null,null,1,24
-Relais électromécanique 5V 20A (SRA-05VDC-CL),null,null,null,null,null,1,25
-Capteur I2C Température & Humidité pour microcontrôleur (GY-21),null,null,null,null,null,1,26
-Capteur d’humidité du sol analogique Capacitif,null,null,null,null,null,1,27
-Afficheur OLED générique 128×64,null,null,null,null,null,1,28
-Module lecteur RFID (RFID-RC 522),null,null,null,null,null,1,29
-Capteur de débit d’eau,null,null,null,null,null,1,30
-Capteur de niveau d’eau,null,null,null,null,null,1,31
-Capteur de niveau d’eau à flotteur verticale,null,null,null,null,null,1,null
-Module Bluetooth (HC06),null,null,null,null,null,1,32
-Capteur hygromètre sol Résistif,null,null,null,null,null,1,33
-Capteur de température digital (DS18B20),null,null,null,null,null,1,34
-Capteur domestique Température & Humidité (DHT 11),null,null,null,null,null,1,35
-Capteur de couleur (TCS 34725),null,null,null,null,null,1,36
-Capteur de Courant et Tension (INA 219 DC),null,null,null,null,null,1,37
-Sonde de température PT (PT100),null,null,null,null,null,1,38
-Capteur de gaz multiple (MIC5-4514),null,null,null,null,null,1,39
-Kit capteurs de gaz 9 en 1 (MQ 2-3-4-5-6-7-8-9-135),null,null,null,null,null,1,40
-Capteur gaz ammoniac (MQ137),null,null,null,null,null,1,41
-Capteur gaz sulfure d’hydrogène (MQ136),null,null,null,null,null,1,42
-Capteur gaz (MQ135),null,null,null,null,null,1,null
-Module oxymètre et fréquence cardiaque (MAX30100/30102),null,null,null,null,null,1,43
-Fin de course optique avec câble,null,null,null,null,null,1,44
-Fin de course SS-5GL / 1814 H1,null,null,null,null,null,1,null
-Interrupteur magnétique MC38,null,null,null,null,null,1,null
-Capteur de luminosité numérique (GY-302 / BH1750),null,null,null,null,null,1,null
-Capteur Température humidité Pression (BME280),null,null,null,null,null,1,null
-Capteur de poids 10 à 20 KG (XM711),null,null,null,null,null,1,null
-Module Ethernet Réseau LAN (ENC28J60),null,null,null,null,null,1,null
-Module 1 Relais 10A 12V (SRD-12VDC-SL-C),null,null,null,null,null,1,null
-Capteur infrarouge,null,null,null,null,null,1,45
-Module de communication radio longue portée (LoRa) (5SX1278 Ra-02 433 Mhz),null,null,null,null,null,1,46
-Capteur pulsations cardiaques,null,null,null,null,null,1,47
-Capteur de Lumière LDR,null,null,null,null,null,1,48
-Module ultrasonique haute précision (Y401 / US-100),null,null,null,null,null,1,49
-Capteur de Pression d’Air 40kPa,null,null,null,null,null,1,50
-Capteur de Pression atmosphérique (GY68 / BMP180),null,null,null,null,null,1,null
-Breadboard 830 points,null,null,null,null,null,1,51
-Breadboard 400 points,null,null,null,null,null,1,52
-Module détecteur de pluie,null,null,null,null,null,1,53
-Lot de câbles jumper mâle-mâle,null,null,null,null,null,1,54
-Bouton poussoir robuste,null,null,null,null,null,1,55
-Lot de 105 résistances électriques,null,null,null,null,null,1,56
-Lot de résistances électriques 220 OHM 1/4W,null,null,null,null,null,1,null
-Lot de 200 LED 5mm et 3mm,null,null,null,null,null,1,57
-Lot de 100 LED 5mm,null,null,null,null,null,1,null
-Kit arrosage automatique éducatif,null,null,null,null,null,1,58
-"Module radio 2,4 GHz avec antenne intégré (NRF24L01)",null,null,null,null,null,1,59
-"Module radio 2,4 GHz avec antenne séparé (NRF24L01)",null,null,null,null,null,1,null
-Carte électronique programmable USB (ARDUINO MEGA),null,null,null,null,null,1,60
-Câble USB A vers Micro USB 1 m,null,null,null,null,null,1,61
-Capteur d’humidité du sol capacitif,null,null,null,null,null,1,62
-Module GPS,null,null,null,null,null,1,63
-Lot 10 câbles breadboard,null,null,null,null,null,1,64
-Ventilateur DC 5V 80×80×25 mm,null,null,null,null,null,1,65
-Moteur DC 130 3-6V,null,null,null,null,null,1,66
-Panneau solaire USB 5V 2W,null,null,null,null,null,1,67
-Mini Pompe DC 5V,null,null,null,null,null,1,68
-Potentiomètre 10 kΩ (B10K),null,null,null,null,null,1,69
-Moteur pas-à-pas avec module de commande (carte driver),null,null,null,null,null,1,70
-Pluviomètre,null,null,null,null,null,1,71
-Module ECG pour rythme cardiaque,null,null,null,null,null,1,72
-Module ultrasonique de mesure de distance,null,null,null,null,null,1,73
-Module caméra WiFi/Bluetooth (ESP32 CAM),null,null,null,null,null,2,1
-Module WiFi/Bluetooth dual core (ESP32),null,null,null,null,null,2,2
-ESP 82,null,null,null,null,null,2,null
-Bloc d’alimentation USB Type-C (Chargeur Type C),null,null,null,null,null,2,3
-Bloc d’alimentation numérique 30V 10A (LW-K3010D),null,null,null,null,null,2,null
-Câble adaptateur MICRO HDMI vers HDMI 1080P,null,null,null,null,null,2,4
-Carte mémoire microSD 32 Go avec adaptateur,null,null,null,null,null,2,5
-Module de communication GSM/GPRS (SIM800L/V2),null,null,null,null,null,2,6
-Module de communication mobile (SIM 800 A),null,null,null,null,null,2,7
-PCB simple face Sans UV 10*15 cm,null,null,null,null,null,2,8
-PCB double face perforé 20*15 cm,null,null,null,null,null,2,9
-Papier de Transfert Thermique pour PCB,null,null,null,null,null,2,10
-Câble USB type B 30CM (pour ARDUINO UNO et MEGA),null,null,null,null,null,2,11
-Plaque prototype double face 9*15 cm,null,null,null,null,null,2,12
-Micro-forets pour PCB,null,null,null,null,null,2,13
-PCB présensibilisé simple face 10*15 cm,null,null,null,null,null,2,14
-Carte électronique avec système d’exploitation- 16 Go RAM (RASBERRY 5),null,null,null,null,null,2,15
-Rasberry 4,null,null,null,null,null,2,null
-Ecran tactile 7 pouces,null,null,null,null,null,2,16
-Carte Temporisateur,null,null,null,null,null,2,17
-PCB universel 9×15 cm,null,null,null,null,null,2,18
-Module Suiveur de ligne 4 Voies,null,null,null,null,null,2,19
-PCB double face 5×7 cm,null,null,null,null,null,2,20
-Support PCB réglable,null,null,null,null,null,2,21
-Régulateur de Tension (LM1117),null,null,null,null,null,2,22
-Microcontrôleur 8 bits,null,null,null,null,null,2,23
-Double bascule D 74LS74,null,null,null,null,null,2,24
-Circuit intégré temporisateur/oscillateur polyvalent (CD4060),null,null,null,null,null,2,25
-Décodeur BCD vers 7 segments 74LS48,null,null,null,null,null,2,26
-Circuit logique XOR 4 portes CD4070,null,null,null,null,null,2,27
-Circuit logique ET 4 portes CD4081,null,null,null,null,null,2,28
-Circuit logique OR 4 portes 74HC32,null,null,null,null,null,2,29
-Inverseur CMOS CD4069,null,null,null,null,null,2,30
-Double bascule JK 74LS73,null,null,null,null,null,2,31
-Multivibrateur monostable CD4098BE,null,null,null,null,null,2,32
-Oscillateur Quartz 4Mhz,null,null,null,null,null,2,33
-Oscillateur Quartz 8Mhz,null,null,null,null,null,2,34
-Inductance 33µH,null,null,null,null,null,2,35
-Kit condensateurs 60,null,null,null,null,null,2,36
-Souris sans fil compacte,null,null,null,null,null,2,37
-Ventilateur universel pour cartes et boîtiers électroniques,null,null,null,null,null,2,38
-Clavier sans fil,null,null,null,null,null,2,39
-Boitier pour carte électronique,null,null,null,null,null,2,40
-Câble HDMI vers HDMI Standard 2m,null,null,null,null,null,2,41
-"Ecran LCD 3,5 pouces tactile résistif (RASBERRY LCD)",null,null,null,null,null,2,42
-Ecran LCD 5 pouces tactile résistif,null,null,null,null,null,2,43
-Boîtier pour carte électronique avec ventilateur intégré,null,null,null,null,null,2,44
-Disque dur SSD 512GB,null,null,null,null,null,2,45
-Carte électronique OS 8 Gio (Carte Micro SD 32 Go),null,null,null,null,null,2,46
-Caméra 5 MP,null,null,null,null,null,2,47
-Module camera CMOS OV7670,null,null,null,null,null,2,null
-Convertisseur AC-DC 36W TNY280PN,null,null,null,null,null,2,48
-Pince ampèremétrique pour courant alternatif,null,null,null,null,null,2,49
-Multimètre Digital,null,null,null,null,null,2,50
-Boite organisatrice bicolore grand modèle,null,null,null,null,null,2,51
-Organiseur PVC Blanc 195x140x32mm,null,null,null,null,null,2,52
-Boite organisatrice bicolore petit modèle,null,null,null,null,null,2,53
-Kit pédagogique STEM,null,null,null,null,null,2,54
-Kit de fer à souder complet 60W,null,null,null,null,null,2,55
-"Câble Micro USB 0,30 m",null,null,null,null,null,2,56
-Carte FPGA avec écran LCD,null,null,null,null,null,2,58
-Jeu de tournevis 10 en 1,null,null,null,null,null,2,59
-Station de soudure air chaud,null,null,null,null,null,2,60
-Jeu de pinces pour l’électronique de précision,null,null,null,null,null,2,61
-"Résine PLA Pro 1000 ml (ELEGOO Standard Photopolymer Resin 1,0 405 mm Gris)",null,null,null,null,null,2,62
-"Filament PLA 1,75mm pour imprimante 3D",null,null,null,null,null,2,63
-"Bobine de filament ABS 1,75mm",null,null,null,null,null,2,64
-Résine PLA Pro Gris Foncé 1000ml (Résin PLA Pro Blanche 1000Ml 3D Bland),null,null,null,null,null,2,65
-Gaines thermiques rétractables (Lot de 560 pièces),null,null,null,null,null,2,66
-Tapis antistatique ESD avec bracelet de mise à la terre,null,null,null,null,null,2,67
-Lunettes de sécurité,null,null,null,null,null,2,68
-Gants de sécurité,null,null,null,null,null,2,69
-Connecteurs RJ45,null,null,null,null,null,2,70
-Cartes microSD 64 Go,null,null,null,null,null,2,71
-Cartes RFID/NFC (RFID-RC522),null,null,null,null,null,2,72
-"Câble console RJ45 vers USB/RS-232 - 1,8 m",null,null,null,null,null,2,73
-Câbles fibre optique LC/LC duplex,null,null,null,null,null,2,74
-Amplificateur HX711 Convertisseur analogique,null,null,null,null,null,2,null
-Buzzer,null,null,null,null,null,2,null
-Adaptateur micro card SD,null,null,null,null,null,2,null
-NEO-7M Module GPS,null,null,null,null,null,2,null
-Circuit LM35,null,null,null,null,null,2,null
-Imprimante thermique TTL 58mm,null,null,null,null,null,2,null
-Rouleau étain,null,null,null,null,null,2,null
-CD 4053,null,null,null,null,null,2,null
-CD 5411,null,null,null,null,null,2,null
-PIC 16F877A,null,null,null,null,null,2,null
-CD 4071,null,null,null,null,null,2,null
-CD 4030,null,null,null,null,null,2,null
-74LS76,null,null,null,null,null,2,null
-NE 555,null,null,null,null,null,2,null
+Nom,Catégorie,Numéro de série,Statut,Notes,Lot (source),N° article (source)
+Fils de prototypage Femelle-Femelle,Cables,null,null,null,1,1
+Fils de prototypage Mâle Femelle,Cables,null,null,null,1,2
+Batterie 9V compacte,Power supplies,null,null,null,1,3
+Batterie lithium-polymère rechargeable 3.7V,Power supplies,null,null,null,1,4
+Carte microcontrôleur avec câble USB (ARDUINO NANO),Boards and microcontrollers,null,null,null,1,5
+Carte microcontrôleur standard (ARDUINO UNO),Boards and microcontrollers,null,null,null,1,6
+Afficheur LCD générique 16x2,Displays and cameras,null,null,null,1,7
+Afficheur tactile LCD 3.5 pour carte électronique,Displays and cameras,null,null,null,1,8
+"Sonde pour PH, BNC Electrode (6 cartes)",Sensors,null,null,null,1,9
+Ventilateur de refroidissement pour carte électronique RASBERRY,Motors and actuators,null,null,null,1,10
+Télécommande infrarouge pour carte électronique,Communication,null,null,null,1,11
+"Capteur couleur, luminosité, proximité et de mouvement (APDS-9960)",Sensors,null,null,null,1,12
+Bouton poussoir compact,Electronic components,null,null,null,1,13
+Capteur de vibration Piézoélectrique,Sensors,null,null,null,1,14
+Capteur numérique Température & Humidité compact (DHT22),Sensors,null,null,null,1,15
+Capteur de pression hydraulique,Sensors,null,null,null,1,16
+Capteur ultrasonique polyvalent (HCSR04),Sensors,null,null,null,1,17
+Capteur numérique Température & Humidité haute précision,Sensors,null,null,null,1,18
+Relais Statique (HW-883),Electronic components,null,null,null,1,19
+Module 2 relais statiques 5V,Electronic components,null,null,null,1,20
+Détecteur de mouvement infrarouge PIR (HC-SR 501),Sensors,null,null,null,1,21
+Adaptateur pour module de communication sans fil (NRF24L01),Communication,null,null,null,1,22
+NRF 24L01 avec antenne Emetteur-Récepteur 2.4Ghz,Communication,null,null,null,1,null
+Capteur de température analogique (LM35),Sensors,null,null,null,1,23
+"Capteur environnemental (température, humidité, pression)",Sensors,null,null,null,1,24
+Relais électromécanique 5V 20A (SRA-05VDC-CL),Electronic components,null,null,null,1,25
+Capteur I2C Température & Humidité pour microcontrôleur (GY-21),Sensors,null,null,null,1,26
+Capteur d’humidité du sol analogique Capacitif,Sensors,null,null,null,1,27
+Afficheur OLED générique 128×64,Displays and cameras,null,null,null,1,28
+Module lecteur RFID (RFID-RC 522),Communication,null,null,null,1,29
+Capteur de débit d’eau,Sensors,null,null,null,1,30
+Capteur de niveau d’eau,Sensors,null,null,null,1,31
+Capteur de niveau d’eau à flotteur verticale,Sensors,null,null,null,1,null
+Module Bluetooth (HC06),Communication,null,null,null,1,32
+Capteur hygromètre sol Résistif,Sensors,null,null,null,1,33
+Capteur de température digital (DS18B20),Sensors,null,null,null,1,34
+Capteur domestique Température & Humidité (DHT 11),Sensors,null,null,null,1,35
+Capteur de couleur (TCS 34725),Sensors,null,null,null,1,36
+Capteur de Courant et Tension (INA 219 DC),Sensors,null,null,null,1,37
+Sonde de température PT (PT100),Sensors,null,null,null,1,38
+Capteur de gaz multiple (MIC5-4514),Sensors,null,null,null,1,39
+Kit capteurs de gaz 9 en 1 (MQ 2-3-4-5-6-7-8-9-135),Sensors,null,null,null,1,40
+Capteur gaz ammoniac (MQ137),Sensors,null,null,null,1,41
+Capteur gaz sulfure d’hydrogène (MQ136),Sensors,null,null,null,1,42
+Capteur gaz (MQ135),Sensors,null,null,null,1,null
+Module oxymètre et fréquence cardiaque (MAX30100/30102),Sensors,null,null,null,1,43
+Fin de course optique avec câble,Sensors,null,null,null,1,44
+Fin de course SS-5GL / 1814 H1,Sensors,null,null,null,1,null
+Interrupteur magnétique MC38,Sensors,null,null,null,1,null
+Capteur de luminosité numérique (GY-302 / BH1750),Sensors,null,null,null,1,null
+Capteur Température humidité Pression (BME280),Sensors,null,null,null,1,null
+Capteur de poids 10 à 20 KG (XM711),Sensors,null,null,null,1,null
+Module Ethernet Réseau LAN (ENC28J60),Communication,null,null,null,1,null
+Module 1 Relais 10A 12V (SRD-12VDC-SL-C),Electronic components,null,null,null,1,null
+Capteur infrarouge,Sensors,null,null,null,1,45
+Module de communication radio longue portée (LoRa) (5SX1278 Ra-02 433 Mhz),Communication,null,null,null,1,46
+Capteur pulsations cardiaques,Sensors,null,null,null,1,47
+Capteur de Lumière LDR,Sensors,null,null,null,1,48
+Module ultrasonique haute précision (Y401 / US-100),Sensors,null,null,null,1,49
+Capteur de Pression d’Air 40kPa,Sensors,null,null,null,1,50
+Capteur de Pression atmosphérique (GY68 / BMP180),Sensors,null,null,null,1,null
+Breadboard 830 points,Prototyping and PCBs,null,null,null,1,51
+Breadboard 400 points,Prototyping and PCBs,null,null,null,1,52
+Module détecteur de pluie,Sensors,null,null,null,1,53
+Lot de câbles jumper mâle-mâle,Cables,null,null,null,1,54
+Bouton poussoir robuste,Electronic components,null,null,null,1,55
+Lot de 105 résistances électriques,Electronic components,null,null,null,1,56
+Lot de résistances électriques 220 OHM 1/4W,Electronic components,null,null,null,1,null
+Lot de 200 LED 5mm et 3mm,Electronic components,null,null,null,1,57
+Lot de 100 LED 5mm,Electronic components,null,null,null,1,null
+Kit arrosage automatique éducatif,Educational kits,null,null,null,1,58
+"Module radio 2,4 GHz avec antenne intégré (NRF24L01)",Communication,null,null,null,1,59
+"Module radio 2,4 GHz avec antenne séparé (NRF24L01)",Communication,null,null,null,1,null
+Carte électronique programmable USB (ARDUINO MEGA),Boards and microcontrollers,null,null,null,1,60
+Câble USB A vers Micro USB 1 m,Cables,null,null,null,1,61
+Capteur d’humidité du sol capacitif,Sensors,null,null,null,1,62
+Module GPS,Communication,null,null,null,1,63
+Lot 10 câbles breadboard,Cables,null,null,null,1,64
+Ventilateur DC 5V 80×80×25 mm,Motors and actuators,null,null,null,1,65
+Moteur DC 130 3-6V,Motors and actuators,null,null,null,1,66
+Panneau solaire USB 5V 2W,Power supplies,null,null,null,1,67
+Mini Pompe DC 5V,Motors and actuators,null,null,null,1,68
+Potentiomètre 10 kΩ (B10K),Electronic components,null,null,null,1,69
+Moteur pas-à-pas avec module de commande (carte driver),Motors and actuators,null,null,null,1,70
+Pluviomètre,Sensors,null,null,null,1,71
+Module ECG pour rythme cardiaque,Sensors,null,null,null,1,72
+Module ultrasonique de mesure de distance,Sensors,null,null,null,1,73
+Module caméra WiFi/Bluetooth (ESP32 CAM),Boards and microcontrollers,null,null,null,2,1
+Module WiFi/Bluetooth dual core (ESP32),Boards and microcontrollers,null,null,null,2,2
+ESP 82,Boards and microcontrollers,null,null,null,2,null
+Bloc d’alimentation USB Type-C (Chargeur Type C),Power supplies,null,null,null,2,3
+Bloc d’alimentation numérique 30V 10A (LW-K3010D),Power supplies,null,null,null,2,null
+Câble adaptateur MICRO HDMI vers HDMI 1080P,Cables,null,null,null,2,4
+Carte mémoire microSD 32 Go avec adaptateur,Storage and peripherals,null,null,null,2,5
+Module de communication GSM/GPRS (SIM800L/V2),Communication,null,null,null,2,6
+Module de communication mobile (SIM 800 A),Communication,null,null,null,2,7
+PCB simple face Sans UV 10*15 cm,Prototyping and PCBs,null,null,null,2,8
+PCB double face perforé 20*15 cm,Prototyping and PCBs,null,null,null,2,9
+Papier de Transfert Thermique pour PCB,Prototyping and PCBs,null,null,null,2,10
+Câble USB type B 30CM (pour ARDUINO UNO et MEGA),Cables,null,null,null,2,11
+Plaque prototype double face 9*15 cm,Prototyping and PCBs,null,null,null,2,12
+Micro-forets pour PCB,Tools,null,null,null,2,13
+PCB présensibilisé simple face 10*15 cm,Prototyping and PCBs,null,null,null,2,14
+Carte électronique avec système d’exploitation- 16 Go RAM (RASBERRY 5),Boards and microcontrollers,null,null,null,2,15
+Rasberry 4,Boards and microcontrollers,null,null,null,2,null
+Ecran tactile 7 pouces,Displays and cameras,null,null,null,2,16
+Carte Temporisateur,Electronic components,null,null,null,2,17
+PCB universel 9×15 cm,Prototyping and PCBs,null,null,null,2,18
+Module Suiveur de ligne 4 Voies,Sensors,null,null,null,2,19
+PCB double face 5×7 cm,Prototyping and PCBs,null,null,null,2,20
+Support PCB réglable,Tools,null,null,null,2,21
+Régulateur de Tension (LM1117),Electronic components,null,null,null,2,22
+Microcontrôleur 8 bits,Boards and microcontrollers,null,null,null,2,23
+Double bascule D 74LS74,Electronic components,null,null,null,2,24
+Circuit intégré temporisateur/oscillateur polyvalent (CD4060),Electronic components,null,null,null,2,25
+Décodeur BCD vers 7 segments 74LS48,Electronic components,null,null,null,2,26
+Circuit logique XOR 4 portes CD4070,Electronic components,null,null,null,2,27
+Circuit logique ET 4 portes CD4081,Electronic components,null,null,null,2,28
+Circuit logique OR 4 portes 74HC32,Electronic components,null,null,null,2,29
+Inverseur CMOS CD4069,Electronic components,null,null,null,2,30
+Double bascule JK 74LS73,Electronic components,null,null,null,2,31
+Multivibrateur monostable CD4098BE,Electronic components,null,null,null,2,32
+Oscillateur Quartz 4Mhz,Electronic components,null,null,null,2,33
+Oscillateur Quartz 8Mhz,Electronic components,null,null,null,2,34
+Inductance 33µH,Electronic components,null,null,null,2,35
+Kit condensateurs 60,Electronic components,null,null,null,2,36
+Souris sans fil compacte,Storage and peripherals,null,null,null,2,37
+Ventilateur universel pour cartes et boîtiers électroniques,Motors and actuators,null,null,null,2,38
+Clavier sans fil,Storage and peripherals,null,null,null,2,39
+Boitier pour carte électronique,Enclosures and storage,null,null,null,2,40
+Câble HDMI vers HDMI Standard 2m,Cables,null,null,null,2,41
+"Ecran LCD 3,5 pouces tactile résistif (RASBERRY LCD)",Displays and cameras,null,null,null,2,42
+Ecran LCD 5 pouces tactile résistif,Displays and cameras,null,null,null,2,43
+Boîtier pour carte électronique avec ventilateur intégré,Enclosures and storage,null,null,null,2,44
+Disque dur SSD 512GB,Storage and peripherals,null,null,null,2,45
+Carte électronique OS 8 Gio (Carte Micro SD 32 Go),Storage and peripherals,null,null,null,2,46
+Caméra 5 MP,Displays and cameras,null,null,null,2,47
+Module camera CMOS OV7670,Displays and cameras,null,null,null,2,null
+Convertisseur AC-DC 36W TNY280PN,Power supplies,null,null,null,2,48
+Pince ampèremétrique pour courant alternatif,Measurement,null,null,null,2,49
+Multimètre Digital,Measurement,null,null,null,2,50
+Boite organisatrice bicolore grand modèle,Enclosures and storage,null,null,null,2,51
+Organiseur PVC Blanc 195x140x32mm,Enclosures and storage,null,null,null,2,52
+Boite organisatrice bicolore petit modèle,Enclosures and storage,null,null,null,2,53
+Kit pédagogique STEM,Educational kits,null,null,null,2,54
+Kit de fer à souder complet 60W,Tools,null,null,null,2,55
+"Câble Micro USB 0,30 m",Cables,null,null,null,2,56
+Carte FPGA avec écran LCD,Boards and microcontrollers,null,null,null,2,58
+Jeu de tournevis 10 en 1,Tools,null,null,null,2,59
+Station de soudure air chaud,Tools,null,null,null,2,60
+Jeu de pinces pour l’électronique de précision,Tools,null,null,null,2,61
+"Résine PLA Pro 1000 ml (ELEGOO Standard Photopolymer Resin 1,0 405 mm Gris)",3D printing,null,null,null,2,62
+"Filament PLA 1,75mm pour imprimante 3D",3D printing,null,null,null,2,63
+"Bobine de filament ABS 1,75mm",3D printing,null,null,null,2,64
+Résine PLA Pro Gris Foncé 1000ml (Résin PLA Pro Blanche 1000Ml 3D Bland),3D printing,null,null,null,2,65
+Gaines thermiques rétractables (Lot de 560 pièces),Cables,null,null,null,2,66
+Tapis antistatique ESD avec bracelet de mise à la terre,Safety,null,null,null,2,67
+Lunettes de sécurité,Safety,null,null,null,2,68
+Gants de sécurité,Safety,null,null,null,2,69
+Connecteurs RJ45,Cables,null,null,null,2,70
+Cartes microSD 64 Go,Storage and peripherals,null,null,null,2,71
+Cartes RFID/NFC (RFID-RC522),Communication,null,null,null,2,72
+"Câble console RJ45 vers USB/RS-232 - 1,8 m",Cables,null,null,null,2,73
+Câbles fibre optique LC/LC duplex,Cables,null,null,null,2,74
+Amplificateur HX711 Convertisseur analogique,Electronic components,null,null,null,2,null
+Buzzer,Electronic components,null,null,null,2,null
+Adaptateur micro card SD,Storage and peripherals,null,null,null,2,null
+NEO-7M Module GPS,Communication,null,null,null,2,null
+Circuit LM35,Sensors,null,null,null,2,null
+Imprimante thermique TTL 58mm,Storage and peripherals,null,null,null,2,null
+Rouleau étain,Tools,null,null,null,2,null
+CD 4053,Electronic components,null,null,null,2,null
+CD 5411,Electronic components,null,null,null,2,null
+PIC 16F877A,Boards and microcontrollers,null,null,null,2,null
+CD 4071,Electronic components,null,null,null,2,null
+CD 4030,Electronic components,null,null,null,2,null
+74LS76,Electronic components,null,null,null,2,null
+NE 555,Electronic components,null,null,null,2,null

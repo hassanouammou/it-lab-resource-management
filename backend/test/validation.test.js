@@ -10,7 +10,6 @@ const validEquipment = {
   name: "Oscilloscope",
   category: "Measurement",
   serial: "SN-1042",
-  location: "B204",
   status: "available",
   notes: "Calibration due soon"
 };
@@ -34,7 +33,7 @@ test("normalizes omitted optional fields to null", () => {
   });
 
   assert.equal(equipment.serial, null);
-  assert.equal(equipment.location, null);
+  assert.equal("location" in equipment, false);
   assert.equal(equipment.notes, null);
 });
 
